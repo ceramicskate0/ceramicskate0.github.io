@@ -84,6 +84,16 @@ Other LLM workflows handled different kinds of evidence and decisions. Passive t
 Finally, the inference layer supported configured local model-serving endpoints, least-connections routing, health checks, retry/failover, and a separately configurable judge model or endpoint. This made it possible to treat the primary and judge roles as replaceable model choices while keeping retrieval, prompts, evidence, and safety checks in the harness. The notable design was not that one model did everything; it was that different LLM workflows could cooperate over shared context, and none of their suggestions bypassed the surrounding validation and execution rules.
 This was getting close to what is now called a swarm IMO.
 
+## Validation was the trust layer
+
+The most important part of a security product was not the number of potential findings. It was the trustworthiness of the final output.
+
+In the research design, validation was treated as a first in class step in the workflow. Raw observations were not immediately turned into user facing findings. Instead, they would be assessed for exploitability, evidence quality, and relevance to the actual target behavior. This would reduce noise and keep the analytic backlog focused on issues that were meaningful.
+
+In other words, the system was designed to answer the right question: not “Did the scanner produce something that looked suspicious?” but “Did we have enough evidence to say this was a credible, actionable result?”
+
+That discipline was what turned automated security testing from a volume generator into a decision support system.
+
 
 ```
 ```
