@@ -94,6 +94,21 @@ In other words, the system was designed to answer the right question: not “Did
 
 That discipline was what turned automated security testing from a volume generator into a decision support system.
 
+## AI asset-risk scoring and vulnerability management
+
+Finding severity and asset risk answered different questions. Severity described the impact of an individual issue; asset risk estimated the broader likelihood of compromise across an asset’s observed attack surface and accumulated findings. The scoring workflow assembled a compact profile for each asset: target count and tested status, methods, response classes, content types and parameters, technology and version signals, relevant headers and WAF/CDN observations, plus finding severity, validation, status, CWE, OWASP category, and source-tool summaries.
+
+A primary model should propose a 0–100 risk score with a short rationale and an indication of whether the evidence was sufficient. A separately configurable judge model then reviewed that proposal against the same asset context and could confirm or adjust the score. This was not simply two scores averaged together: the judge returned an agreement decision, and the workflow selected either the primary proposal or the judge’s correction. The resulting rationale and evidence-sufficiency state were stored alongside the score so that a ranking could be inspected rather than treated as an unexplained number.
+
+The model’s uncertainty was also checked against objective signals. A validated finding, a high or critical-severity issue, or a sufficiently broad set of targets and technology signals could count as evidence that the asset was assessable. If the model still marked the evidence insufficient despite those signals, the deterministic gate cleared that state. If evidence genuinely remained insufficient, the system applied a conservative score floor instead of presenting missing data as reassurance. The score therefore functioned as a prioritization aid, not as proof that an asset was compromised or safe.
+
+This score could stay current as the vulnerability record changed. New findings triggered a non-blocking rescore; changes to severity, status, or asset association could also trigger rescoring. The scanner refreshed scores after scan activity, and a background task recalculated them daily. That connected the finding lifecycle to asset-level prioritization: validating or remediating an issue could alter the risk picture used to decide what deserved attention next.
+
+AI also supports the finding lifecycle itself. A validation workflow assessed evidence, adjusted severity where warranted, and produced reasoning, CWE/OWASP classification, and remediation guidance. Findings that could not be confidently confirmed or rejected could be marked for operator review, while confirmed records retained their supporting evidence and could be tracked through open or remediated status. In a 'possible' design, AI could help turn scan output into triage-ready vulnerability records; it should not silently perform remediation or replace an analyst’s decision.
+
+An asset-level view complements the broader vulnerability-management integrations described below. The platform should prioritize its own inventory using risk scores and evidence-backed findings, while ticketing or enterprise reporting handoffs remained integration points for the surrounding security program rather than something the score itself provided.
+
+
 
 ```
 ```
